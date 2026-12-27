@@ -1,0 +1,20 @@
+{
+  "post-hoch": { "name": "Post hoch", "gruppe": "Post", "breite": 1080, "hoehe": 1350 },
+  "post-quadrat": { "name": "Post quadratisch", "gruppe": "Post", "breite": 1080, "hoehe": 1080 },
+  "post-story": { "name": "Story", "gruppe": "Post", "breite": 1080, "hoehe": 1920,
+    "sicher": { "oben": 250, "rechts": 0, "unten": 340, "links": 0 },
+    "hinweis": "Oben und unten liegen Bedienelemente der App, dort steht kein Text." },
+  "banner-linkedin": { "name": "LinkedIn Profil", "gruppe": "Banner", "breite": 1584, "hoehe": 396,
+    "sicher": { "oben": 0, "rechts": 0, "unten": 0, "links": 400 },
+    "hinweis": "Links unten liegt das Profilbild über dem Banner." },
+  "banner-linkedin-seite": { "name": "LinkedIn Seite", "gruppe": "Banner", "breite": 1512, "hoehe": 256 },
+  "banner-youtube": { "name": "YouTube Kanal", "gruppe": "Banner", "breite": 2560, "hoehe": 1440,
+    "sicher": { "oben": 508, "rechts": 507, "unten": 509, "links": 507 },
+    "hinweis": "Nur die Mitte (1546 × 423) ist auf jedem Gerät zu sehen." },
+  "banner-facebook": { "name": "Facebook Seite", "gruppe": "Banner", "breite": 851, "hoehe": 315 },
+  "banner-x": { "name": "X Profil", "gruppe": "Banner", "breite": 1500, "hoehe": 500,
+    "sicher": { "oben": 60, "rechts": 0, "unten": 60, "links": 0 },
+    "hinweis": "Oben und unten kann je nach Gerät ein Streifen wegfallen." },
+  "titel-youtube": { "name": "YouTube Vorschaubild", "gruppe": "Titelbild", "breite": 1920, "hoehe": 1080 },
+  "titel-blog": { "name": "Blog und Link-Vorschau", "gruppe": "Titelbild", "breite": 1200, "hoehe": 630 }
+}

@@ -1,0 +1,15 @@
+<main class="blatt zitat">
+  <div class="mitte" data-anpassen>
+    <span class="zeichen" aria-hidden="true">“</span>
+    <blockquote data-feld="zitat">{{zitat}}</blockquote>
+    <div class="person">
+      {{#bild}}<img class="kopf" src="{{bild}}" alt="">{{/bild}}
+      {{^bild}}<span class="kopf kuerzel">{{initialen}}</span>{{/bild}}
+      <div class="wer">
+        <strong data-feld="person">{{person}}</strong>
+        {{#rolle}}<span data-feld="rolle">{{rolle}}</span>{{/rolle}}
+      </div>
+    </div>
+  </div>
+  {{> absender}}
+</main>

@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "stil": "reel-kreis",
+  "name": "Screencast mit Kreis",
+  "reihenfolge": 15,
+  "beliebt": null,
+  "kurz": "Der 16:9-Kreis-Stil im Hochformat: Bildschirm stark gezoomt, Kamerakreis darunter.",
+  "spuren": [
+    "bildschirm",
+    "kamera"
+  ],
+  "ebenen": [
+    "grund",
+    "bildschirm",
+    "kamera",
+    "untertitel",
+    "einblendungen"
+  ],
+  "kamera": {
+    "ausschnitt": {
+      "x": 0.5,
+      "y": 0.4,
+      "zoom": 1
+    }
+  },
+  "bildschirm": {
+    "ausschnitt": {
+      "x": 0.35,
+      "y": 0.35,
+      "zoom": 1.8
+    }
+  },
+  "reel": {
+    "aufteilung": "kreis-hoch",
+    "flaeche": {
+      "oben": 0.14,
+      "hoehe": 0.46,
+      "radius": 0.03
+    },
+    "kreis": {
+      "groesse": 0.4,
+      "mitte_y": 0.7,
+      "rand": 0.007,
+      "randFarbe": "#ffffff",
+      "schatten": 0.4
+    },
+    "grund": "#0e0e10",
+    "untertitel": {
+      "mitte": 0.62
+    }
+  },
+  "formate": [
+    "9:16"
+  ],
+  "luftMs": 40,
+  "aufhaenger": {
+    "bis": 2
+  },
+  "untertitel": {
+    "woerter": 2,
+    "hoechstens": 3,
+    "mindestens": 0.35,
+    "pause": 0.3,
+    "grossbuchstaben": true,
+    "unten": 0.35
+  },
+  "endkarte": {
+    "baustein": "outro",
+    "dauer": 2.5
+  },
+  "bausteine": {},
+  "markenBausteine": [
+    "bauchbinde",
+    "outro",
+    "untertitel"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Liste",
+  "reihenfolge": 2,
+  "beschreibung": "Überschrift und drei bis fünf nummerierte Punkte. Für Tipps, Schritte, Fehler.",
+  "formate": ["post-hoch", "post-quadrat", "post-story"],
+  "varianten": ["dunkel", "hell"],
+  "felder": [
+    { "id": "kicker", "art": "text", "name": "Zeile darüber", "max": 36, "beispiel": "Kurz erklärt", "beispielEn": "In short" },
+    { "id": "titel", "art": "text", "name": "Überschrift", "max": 70, "pflicht": true, "hinweis": "*Wort* betont ein Wort.", "beispiel": "Drei Dinge, die deine *Startseite* sofort klären muss", "beispielEn": "Three things your *homepage* has to make clear" },
+    { "id": "punkte", "art": "liste", "name": "Punkte", "pflicht": true, "maxZeilen": 5, "hinweis": "Eine Zeile je Punkt.", "beispiel": "Für wen ist das hier?\nWelches Problem löst du?\nWas ist der nächste Schritt?", "beispielEn": "Who is this for?\nWhich problem do you solve?\nWhat is the next step?" },
+    { "id": "absender", "art": "text", "name": "Absender", "max": 40, "vorgabe": "marke.name" },
+    { "id": "zusatz", "art": "text", "name": "Zeile rechts unten", "max": 40, "vorgabe": "marke.zusatz" }
+  ]
+}

@@ -1,0 +1,9 @@
+<main class="blatt punkt">
+  {{#kicker}}<p class="kicker" data-feld="kicker">{{kicker}}</p>{{/kicker}}
+  <div class="mitte" data-anpassen>
+    {{#nummer}}<span class="nummer" data-feld="nummer">{{nummer}}</span>{{/nummer}}
+    <h1 data-feld="titel">{{titel}}</h1>
+    {{#text}}<p class="text" data-feld="text">{{text}}</p>{{/text}}
+  </div>
+  {{> absender}}
+</main>

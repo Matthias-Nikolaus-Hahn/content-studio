@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "stil": "sprecher",
+  "name": "Sprecher",
+  "reihenfolge": 4,
+  "beliebt": null,
+  "kurz": "Kamera im Vollbild mit Schlagworten, Großwörtern und Bauchbinde.",
+  "formate": [
+    "16:9"
+  ],
+  "spuren": [
+    "kamera"
+  ],
+  "ebenen": [
+    "kamera",
+    "untertitel",
+    "einblendungen"
+  ],
+  "kamera": {
+    "ausschnitt": {
+      "x": 0.5,
+      "y": 0.45,
+      "zoom": 1
+    }
+  },
+  "punchIn": {
+    "zoom": 1.15,
+    "fahrt": 0.4,
+    "hoechstensJeMinute": 4
+  },
+  "schlagwort": {
+    "seite": "links",
+    "breite": 0.38
+  },
+  "bausteine": {
+    "schlagwort": "bausteine/schlagwort.html",
+    "grosswort": "bausteine/grosswort.html",
+    "kurve": "bausteine/kurve.html"
+  },
+  "markenBausteine": [
+    "bauchbinde",
+    "kapitelkarte",
+    "intro",
+    "outro",
+    "untertitel"
+  ],
+  "untertitel": {
+    "woerter": 3,
+    "hoechstens": 6,
+    "mindestens": 0.7,
+    "pause": 0.3,
+    "grossbuchstaben": false,
+    "unten": 0.1
+  }
+}

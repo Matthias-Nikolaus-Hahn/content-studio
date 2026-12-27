@@ -1,0 +1,74 @@
+/* Grundlage für jedes Stück. --e ist ein Hundertstel der Breite, damit eine Vorlage mehrere Formate trägt. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: var(--breite); }
+html { overflow: hidden; }
+body {
+  background: var(--c-grund);
+  color: var(--c-text);
+  font-family: var(--f-text);
+  font-size: calc(3 * var(--e));
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+/* Eine Seite des Stücks in Pixelgröße. Ein Karussell hat mehrere davon untereinander, im PDF je ein Blatt. */
+.seite { position: relative; width: var(--breite); height: var(--hoehe); overflow: hidden; background: var(--c-grund); }
+.seite + .seite { break-before: page; }
+/* Das Blatt ist der sichere Bereich des Formats (formate.json, „sicher“). Der Grund füllt die ganze Seite. */
+.blatt {
+  position: absolute;
+  inset: var(--sicher-oben) var(--sicher-rechts) var(--sicher-unten) var(--sicher-links);
+  padding: calc(8 * var(--e));
+  display: flex;
+  flex-direction: column;
+  gap: calc(5 * var(--e));
+}
+[data-format="post-story"] .blatt { padding-top: calc(3 * var(--e)); padding-bottom: calc(3 * var(--e)); }
+/* Zähler beim Karussell, oben rechts auf Höhe der Zeile darüber. */
+.seitenzahl {
+  position: absolute;
+  top: calc(var(--sicher-oben) + 8 * var(--e));
+  right: calc(var(--sicher-rechts) + 8 * var(--e));
+  padding: calc(1.26 * var(--e)) 0;
+  font-size: calc(2.5 * var(--e));
+  font-weight: 500;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-gedaempft);
+}
+/* Der Bereich, dessen Text sich der Länge anpasst (seite.js verkleinert --skala, bis er passt). */
+[data-anpassen] { flex: 1; min-height: 0; overflow: hidden; --skala: 1; }
+
+/* Betonung: *Wort* im Text. Wie sie aussieht, bestimmt die Marke. */
+em { font-style: normal; }
+[data-betonung="verlauf"] em { background: var(--verlauf); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.08em; }
+[data-betonung="kursiv"] em { font-style: italic; font-family: var(--f-betonung, inherit); font-weight: var(--g-betonung, inherit); }
+[data-betonung="farbe"] em { color: var(--c-signal); }
+[data-betonung="unterlegt"] em { background: var(--c-signal); color: var(--c-grund); padding: 0 0.12em; }
+
+.kicker {
+  align-self: flex-start;
+  border: calc(0.16 * var(--e)) solid var(--c-linie);
+  border-radius: 999px;
+  padding: calc(1.1 * var(--e)) calc(2.6 * var(--e));
+  font-size: calc(2.5 * var(--e));
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--c-gedaempft);
+}
+
+/* Absender-Zeile unten: Logo der Marke oder Porträt mit Name. */
+.absender {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(3 * var(--e));
+  padding-top: calc(3.6 * var(--e));
+  border-top: calc(0.16 * var(--e)) solid var(--c-linie);
+  font-size: calc(2.6 * var(--e));
+  line-height: 1.2;
+}
+.absender-wer { display: flex; align-items: center; gap: calc(2 * var(--e)); font-weight: 600; min-width: 0; }
+.absender-wer img.portraet { width: calc(6.4 * var(--e)); height: calc(6.4 * var(--e)); border-radius: 50%; object-fit: cover; flex: none; }
+.absender-wer img.logo { height: calc(5 * var(--e)); width: auto; max-width: calc(40 * var(--e)); display: block; }
+.absender-zusatz { color: var(--c-gedaempft); white-space: nowrap; }

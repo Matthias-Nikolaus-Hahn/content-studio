@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "stil": "reel-titel",
+  "name": "Titelbalken",
+  "reihenfolge": 13,
+  "beliebt": 4,
+  "kurz": "Fester Titel oben, Querformat-Ausschnitt in der Mitte. Ideal, um 16:9-Videos als Clips zu verwerten.",
+  "spuren": [
+    "kamera"
+  ],
+  "ebenen": [
+    "grund",
+    "titel",
+    "kamera",
+    "untertitel",
+    "einblendungen"
+  ],
+  "kamera": {
+    "ausschnitt": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1
+    }
+  },
+  "reel": {
+    "aufteilung": "titel",
+    "titel": {
+      "oben": 0.15,
+      "hoehe": 0.14,
+      "text": "3 KI-Tools, die dir Zeit sparen"
+    },
+    "bild": {
+      "oben": 0.33,
+      "verhaeltnis": 1.7778
+    },
+    "grund": "#0e0e10",
+    "untertitel": {
+      "mitte": 0.67
+    }
+  },
+  "formate": [
+    "9:16"
+  ],
+  "luftMs": 40,
+  "aufhaenger": {
+    "bis": 2
+  },
+  "untertitel": {
+    "woerter": 2,
+    "hoechstens": 3,
+    "mindestens": 0.35,
+    "pause": 0.3,
+    "grossbuchstaben": true,
+    "unten": 0.3
+  },
+  "endkarte": {
+    "baustein": "outro",
+    "dauer": 2.5
+  },
+  "bausteine": {
+    "titel": "bausteine/titel.html"
+  },
+  "markenBausteine": [
+    "bauchbinde",
+    "outro",
+    "untertitel"
+  ]
+}

@@ -1,0 +1,21 @@
+.titelbild { flex-direction: row; align-items: stretch; gap: calc(4.6 * var(--e)); padding: calc(4.6 * var(--e)) calc(5.2 * var(--e)); }
+.titelbild .links { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: calc(2.6 * var(--e)); }
+.titelbild .mitte { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: calc(2.2 * var(--e) * var(--skala)); }
+.titelbild .kicker { font-size: calc(2 * var(--e)); padding: calc(0.8 * var(--e)) calc(2 * var(--e)); }
+.titelbild h1 {
+  font-family: var(--f-titel);
+  font-weight: var(--g-titel);
+  font-size: calc(8.6 * var(--e) * var(--skala));
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+.titelbild .zeile { font-size: calc(2.9 * var(--e) * var(--skala)); line-height: 1.28; color: var(--c-gedaempft); max-width: 100%; }
+.titelbild .absender { font-size: calc(2 * var(--e)); padding-top: calc(2.2 * var(--e)); }
+.titelbild .absender-wer img.portraet { width: calc(4.6 * var(--e)); height: calc(4.6 * var(--e)); }
+.titelbild .absender-wer img.logo { height: calc(3.6 * var(--e)); }
+.titelbild .bild { flex: none; width: calc(33 * var(--e)); border-radius: var(--ecke-bild); overflow: hidden; background: var(--c-flaeche); }
+.titelbild .bild img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.titelbild:has(.bild) h1 { font-size: calc(6.6 * var(--e) * var(--skala)); }

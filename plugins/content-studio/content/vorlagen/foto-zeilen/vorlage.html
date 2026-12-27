@@ -1,0 +1,8 @@
+{{#bild}}<img class="fv-foto" src="{{bild}}" alt="" style="object-position: {{bildx}}% {{bildy}}%">{{/bild}}{{^bild}}<div class="fv-foto fv-leer"></div>{{/bild}}
+<main class="blatt foto-zeilen">
+  <div class="marke-feld">{{> wer}}</div>
+  <div class="worte" data-anpassen>
+    {{#kicker}}<p class="schlagwort" data-feld="kicker">{{kicker}}</p>{{/kicker}}
+    <h1 data-feld="titel"><span>{{titel}}</span></h1>
+  </div>
+</main>

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "stil": "reel-ohne-gesicht",
+  "name": "Ohne Gesicht",
+  "reihenfolge": 14,
+  "beliebt": 5,
+  "kurz": "Nur Stimme, Bilder im schnellen Wechsel und große Textkarten, oft als Liste oder Countdown.",
+  "spuren": [
+    "bildschirm"
+  ],
+  "ebenen": [
+    "bildschirm",
+    "karte",
+    "untertitel",
+    "einblendungen"
+  ],
+  "bildschirm": {
+    "ausschnitt": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1
+    }
+  },
+  "reel": {
+    "aufteilung": "ohne-gesicht",
+    "wechselSekunden": 1.6,
+    "fahrt": 0.08,
+    "abdunkeln": 0.3,
+    "karte": {
+      "oben": 0.18,
+      "text": "Nr. 2"
+    },
+    "untertitel": {
+      "mitte": 0.55,
+      "gross": true
+    }
+  },
+  "formate": [
+    "9:16"
+  ],
+  "luftMs": 40,
+  "aufhaenger": {
+    "bis": 2
+  },
+  "untertitel": {
+    "woerter": 2,
+    "hoechstens": 3,
+    "mindestens": 0.35,
+    "pause": 0.3,
+    "grossbuchstaben": true,
+    "unten": 0.42
+  },
+  "endkarte": {
+    "baustein": "outro",
+    "dauer": 2.5
+  },
+  "bausteine": {
+    "karte": "bausteine/karte.html"
+  },
+  "markenBausteine": [
+    "bauchbinde",
+    "outro",
+    "untertitel"
+  ]
+}

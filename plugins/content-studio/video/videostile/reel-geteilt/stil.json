@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "stil": "reel-geteilt",
+  "name": "Geteilt oben / unten",
+  "reihenfolge": 11,
+  "beliebt": 2,
+  "kurz": "Oben zeigt, unten erklärt. Standard für Software-Tipps, Tutorials und Reaktionen.",
+  "spuren": [
+    "bildschirm",
+    "kamera"
+  ],
+  "ebenen": [
+    "bildschirm",
+    "kamera",
+    "untertitel",
+    "einblendungen"
+  ],
+  "kamera": {
+    "ausschnitt": {
+      "x": 0.5,
+      "y": 0.4,
+      "zoom": 1
+    }
+  },
+  "bildschirm": {
+    "ausschnitt": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1
+    }
+  },
+  "reel": {
+    "aufteilung": "geteilt",
+    "oben": "bildschirm",
+    "teilung": 0.5,
+    "naht": 0.004,
+    "nahtFarbe": "#ffffff",
+    "untertitel": {
+      "mitte": 0.5
+    }
+  },
+  "formate": [
+    "9:16"
+  ],
+  "luftMs": 40,
+  "aufhaenger": {
+    "bis": 2
+  },
+  "untertitel": {
+    "woerter": 2,
+    "hoechstens": 3,
+    "mindestens": 0.35,
+    "pause": 0.3,
+    "grossbuchstaben": true,
+    "unten": 0.47
+  },
+  "endkarte": {
+    "baustein": "outro",
+    "dauer": 2.5
+  },
+  "bausteine": {},
+  "markenBausteine": [
+    "bauchbinde",
+    "outro",
+    "untertitel"
+  ]
+}

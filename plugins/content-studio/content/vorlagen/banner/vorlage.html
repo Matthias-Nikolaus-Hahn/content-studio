@@ -1,0 +1,18 @@
+<main class="blatt banner">
+  <div class="worte" data-anpassen>
+    <h1 data-feld="titel">{{titel}}</h1>
+    {{#zeile}}<p class="zeile" data-feld="zeile">{{zeile}}</p>{{/zeile}}
+  </div>
+  <div class="rand">
+    <div class="wer">
+      {{#marke.logo}}<img class="logo" src="{{marke.logo}}" alt="">{{/marke.logo}}
+      {{^marke.logo}}{{#marke.portraet}}<img class="portraet" src="{{marke.portraet}}" alt="">{{/marke.portraet}}{{/marke.logo}}
+      <div class="namen">
+        {{^marke.logo}}<strong data-feld="absender">{{absender}}</strong>{{/marke.logo}}
+        {{#zusatz}}<span data-feld="zusatz">{{zusatz}}</span>{{/zusatz}}
+      </div>
+    </div>
+    {{#stichworte}}<span class="stichwort">{{.}}</span>{{/stichworte}}
+  </div>
+  <div class="band" aria-hidden="true"></div>
+</main>

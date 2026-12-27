@@ -1,0 +1,11 @@
+.aussage .mitte { display: flex; flex-direction: column; justify-content: center; }
+.aussage h1 {
+  font-family: var(--f-titel);
+  font-weight: var(--g-titel);
+  font-size: calc(10.4 * var(--e) * var(--skala));
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+[data-format="post-quadrat"] .aussage h1 { font-size: calc(9 * var(--e) * var(--skala)); }

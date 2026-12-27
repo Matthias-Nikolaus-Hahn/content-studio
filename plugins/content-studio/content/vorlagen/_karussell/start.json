@@ -1,0 +1,12 @@
+{
+  "name": "Karussell",
+  "nameEn": "Carousel",
+  "beschreibung": "Mehrere Seiten zum Durchwischen: Einstieg, ein Gedanke je Seite, Schluss. Für Instagram als einzelne PNG, für LinkedIn als ein PDF.",
+  "seiten": [
+    { "vorlage": "aussage", "felder": { "kicker": "Kurz erklärt", "titel": "Drei Fragen, die deine *Startseite* sofort beantworten muss" }, "felderEn": { "kicker": "In short", "titel": "Three questions your *homepage* has to answer right away" } },
+    { "vorlage": "punkt", "felder": { "kicker": "", "nummer": "01", "titel": "Für wen ist das hier?", "text": "Sag im ersten Satz, wem du hilfst. Wer sich angesprochen fühlt, liest weiter. Alle anderen dürfen gehen, und das ist gut so." }, "felderEn": { "kicker": "", "nummer": "01", "titel": "Who is this for?", "text": "Say in your first sentence who you help. People who feel addressed keep reading. Everyone else may leave, and that is fine." } },
+    { "vorlage": "punkt", "felder": { "kicker": "", "nummer": "02", "titel": "Welches Problem löst du?", "text": "Beschreib das Problem mit den Worten deiner Kunden, nicht mit deinen Fachbegriffen. Dann merken sie, dass du sie verstanden hast." }, "felderEn": { "kicker": "", "nummer": "02", "titel": "Which problem do you solve?", "text": "Describe the problem in your clients' words, not in your technical terms. Then they notice that you understood them." } },
+    { "vorlage": "punkt", "felder": { "kicker": "", "nummer": "03", "titel": "Was ist der nächste Schritt?", "text": "Ein Knopf, eine Handlung. Wer drei Möglichkeiten zur Auswahl bekommt, nimmt oft keine." }, "felderEn": { "kicker": "", "nummer": "03", "titel": "What is the next step?", "text": "One button, one action. People who get three options often take none." } },
+    { "vorlage": "aussage", "felder": { "kicker": "Und jetzt du", "titel": "Schau auf deine Startseite: Stehen alle drei Antworten *ganz oben*?" }, "felderEn": { "kicker": "Your turn", "titel": "Look at your homepage: are all three answers *right at the top*?" } }
+  ]
+}

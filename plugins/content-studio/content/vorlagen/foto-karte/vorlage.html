@@ -1,0 +1,10 @@
+{{#bild}}<img class="fv-foto" src="{{bild}}" alt="" style="object-position: {{bildx}}% {{bildy}}%">{{/bild}}{{^bild}}<div class="fv-foto fv-leer"></div>{{/bild}}
+<main class="blatt foto-karte" data-lage="{{lage}}">
+  <div class="karte">
+    <div class="worte" data-anpassen>
+      {{#kicker}}<p class="stichwort" data-feld="kicker">{{kicker}}</p>{{/kicker}}
+      <h1 data-feld="titel">{{titel}}</h1>
+    </div>
+    {{> absender}}
+  </div>
+</main>

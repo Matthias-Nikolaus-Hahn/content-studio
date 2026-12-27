@@ -1,0 +1,15 @@
+.seite[data-vorlage="foto-zeilen"] .fv-foto { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.seite[data-vorlage="foto-zeilen"] .fv-leer { background: var(--c-linie); }
+.foto-zeilen .stichwort { display: flex; align-items: center; gap: calc(1.3 * var(--e)); font-size: calc(2.5 * var(--e) * var(--skala)); font-weight: 600; line-height: 1.2; color: var(--c-gedaempft); max-width: 100%; }
+.foto-zeilen .stichwort::before { content: ''; flex: none; width: calc(1.3 * var(--e)); height: calc(1.3 * var(--e)); border-radius: 50%; background: var(--c-signal); }
+.foto-zeilen h1 { font-family: var(--f-titel); font-weight: var(--g-titel); line-height: 1.07; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: break-word; max-width: 100%; }
+.foto-zeilen .worte { display: flex; flex-direction: column; align-items: flex-start; gap: calc(2.4 * var(--e) * var(--skala)); }
+.blatt.foto-zeilen { padding: calc(6 * var(--e)); gap: calc(4 * var(--e)); }
+.foto-zeilen .marke-feld { align-self: flex-start; padding: calc(1.7 * var(--e)) calc(2.6 * var(--e)); border-radius: var(--ecke-knopf); background: var(--c-grund); font-size: calc(3 * var(--e)); line-height: 1.2; }
+.foto-zeilen .worte { justify-content: flex-end; gap: calc(1.4 * var(--e) * var(--skala)); }
+.foto-zeilen .schlagwort { padding: calc(1 * var(--e) * var(--skala)) calc(2.2 * var(--e) * var(--skala)); background: var(--c-signal); color: var(--c-auf-signal, var(--c-grund)); font-size: calc(2.5 * var(--e) * var(--skala)); font-weight: 600; line-height: 1.2; max-width: 100%; }
+.foto-zeilen h1 { font-size: calc(7 * var(--e) * var(--skala)); line-height: 1.38; max-width: 92%; padding-bottom: 0.22em; }
+/* Platz unter der letzten Zeile: Streifen und Unterlängen ragen über die Zeile hinaus und zählten sonst als Überlauf. */
+.foto-zeilen h1 span { padding: 0.1em 0.3em 0.14em; background: var(--c-grund); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+[data-format="post-quadrat"] .foto-zeilen h1 { font-size: calc(6 * var(--e) * var(--skala)); }
+[data-format="post-story"] .blatt.foto-zeilen { padding: calc(6 * var(--e)); }

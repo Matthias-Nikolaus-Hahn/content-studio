@@ -1,0 +1,68 @@
+{
+  "name": "Foto mit Zeilen",
+  "reihenfolge": 10,
+  "beschreibung": "Foto vollflächig. Jede Zeile des Titels liegt auf einem eigenen deckenden Streifen, darüber ein Stichwort in der Signalfarbe.",
+  "formate": [
+    "post-hoch",
+    "post-quadrat",
+    "post-story"
+  ],
+  "varianten": [
+    "dunkel",
+    "hell"
+  ],
+  "felder": [
+    {
+      "id": "bild",
+      "art": "bild",
+      "name": "Foto",
+      "pflicht": true,
+      "punkt": [
+        "bildx",
+        "bildy"
+      ],
+      "hinweis": "Mindestens 1080 px breit."
+    },
+    {
+      "id": "bildx",
+      "art": "text",
+      "name": "Schwerpunkt waagrecht",
+      "versteckt": true,
+      "beispiel": "50",
+      "beispielEn": "50"
+    },
+    {
+      "id": "bildy",
+      "art": "text",
+      "name": "Schwerpunkt senkrecht",
+      "versteckt": true,
+      "beispiel": "50",
+      "beispielEn": "50"
+    },
+    {
+      "id": "kicker",
+      "art": "text",
+      "name": "Stichwort",
+      "max": 28,
+      "beispiel": "Stichwort",
+      "beispielEn": "Keyword"
+    },
+    {
+      "id": "titel",
+      "art": "text",
+      "name": "Titel",
+      "max": 48,
+      "pflicht": true,
+      "hinweis": "*Wort* betont ein Wort.",
+      "beispiel": "Kurzer Titel in *zwei* Zeilen",
+      "beispielEn": "Short title in *two* lines"
+    },
+    {
+      "id": "absender",
+      "art": "text",
+      "name": "Absender",
+      "max": 40,
+      "vorgabe": "marke.name"
+    }
+  ]
+}

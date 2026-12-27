@@ -1,0 +1,20 @@
+{
+  "meta": { "kunde": "Beispiel GmbH", "version": "0.1", "datum": "2027-01-15" },
+  "wirkung": { "woerter": [{ "wort": "klar" }, { "wort": "ruhig" }, { "wort": "nahbar" }] },
+  "gestaltung": {
+    "marke": { "logoHell": "logo/logo-hell.svg", "logoDunkel": "logo/logo-dunkel.svg" },
+    "farben": [
+      { "rolle": "dunkel", "name": "Nachtblau", "hex": "#14213d" },
+      { "rolle": "papier", "name": "Weiß", "hex": "#ffffff" },
+      { "rolle": "signal", "name": "Orange", "hex": "#fca311" },
+      { "rolle": "mittel", "name": "Hellgrau", "hex": "#c8ccd4" }
+    ],
+    "verlauf": "linear-gradient(90deg, #fca311, #ffd27a)",
+    "schrift": {
+      "titel": { "familie": "Inter Tight", "gewicht": 700, "art": "sans" },
+      "text": { "familie": "Inter Tight", "gewicht": 400, "art": "sans" },
+      "dateien": [{ "familie": "Inter Tight", "datei": "InterTight-Variable.woff2", "gewicht": "100 900", "stil": "normal" }]
+    },
+    "ecken": { "bild": 12, "knopf": 8 }
+  }
+}

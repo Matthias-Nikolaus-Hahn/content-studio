@@ -1,0 +1,54 @@
+/* --m ist ein Hundertstel der Höhe des sicheren Bereichs, je Format aus --e abgeleitet.
+   Ein neues Banner-Format braucht hier nur eine Zeile: Höhe des sicheren Bereichs geteilt durch die Breite. */
+.banner { --m: calc(0.25 * var(--e)); }
+[data-format="banner-linkedin-seite"] .banner { --m: calc(0.1693 * var(--e)); }
+[data-format="banner-youtube"] .banner { --m: calc(0.1652 * var(--e)); }
+[data-format="banner-facebook"] .banner { --m: calc(0.3702 * var(--e)); }
+[data-format="banner-x"] .banner { --m: calc(0.2533 * var(--e)); }
+
+.banner {
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: calc(12 * var(--m));
+  padding: calc(13 * var(--m)) calc(16 * var(--m)) calc(15 * var(--m));
+}
+.banner .worte { display: flex; flex-direction: column; justify-content: center; gap: calc(5 * var(--m) * var(--skala)); max-width: calc(215 * var(--m)); }
+.banner h1 {
+  font-family: var(--f-titel);
+  font-weight: var(--g-titel);
+  font-size: calc(19 * var(--m) * var(--skala));
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.banner .zeile { text-wrap: balance; font-size: calc(8.2 * var(--m) * var(--skala)); line-height: 1.25; color: var(--c-gedaempft); }
+.banner .rand { flex: none; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: calc(3.4 * var(--m)); }
+.banner .wer { display: flex; align-items: center; gap: calc(4.4 * var(--m)); margin-bottom: calc(3 * var(--m)); }
+.banner .wer .portraet { width: calc(19 * var(--m)); height: calc(19 * var(--m)); border-radius: 50%; object-fit: cover; flex: none; }
+.banner .wer .logo { height: calc(17 * var(--m)); width: auto; max-width: calc(90 * var(--m)); display: block; }
+.banner .namen { display: flex; flex-direction: column; gap: calc(0.8 * var(--m)); font-size: calc(7 * var(--m)); line-height: 1.2; white-space: nowrap; }
+.banner .namen strong { font-weight: 600; }
+.banner .namen span { color: var(--c-gedaempft); }
+.banner .stichwort {
+  border: calc(0.5 * var(--m)) solid var(--c-linie);
+  border-radius: 999px;
+  padding: calc(2.4 * var(--m)) calc(6 * var(--m));
+  font-size: calc(6.4 * var(--m));
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+/* Der Verlauf der Marke als schmales Band über die ganze Breite, auch außerhalb des sicheren Bereichs. */
+.banner .band {
+  position: absolute;
+  left: calc(-1 * var(--sicher-links));
+  right: calc(-1 * var(--sicher-rechts));
+  bottom: calc(-1 * var(--sicher-unten));
+  height: calc(3 * var(--m));
+  background: var(--verlauf);
+}
+/* Beim Kanalbanner von YouTube ist der sichere Bereich schon knapp, der Rand darf kleiner sein. */
+[data-format="banner-youtube"] .banner { padding: calc(6 * var(--m)) calc(4 * var(--m)); }
+[data-format="banner-youtube"] .banner .band { height: calc(5 * var(--m)); }

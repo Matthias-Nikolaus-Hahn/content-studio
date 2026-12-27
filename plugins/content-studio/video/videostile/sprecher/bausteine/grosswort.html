@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, height=1080">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  :root { --surface: #161616; --fg: #f4f2ee; --accent: #e8734f; --font-display: system-ui, sans-serif; --weight-display: 800; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+  #root { position: relative; width: 100%; height: 100%; }
+  .spalte { position: absolute; top: 50%; display: flex; flex-direction: column; gap: 10px; }
+  .spalte.links { left: 110px; align-items: flex-start; }
+  .spalte.rechts { right: 110px; align-items: flex-end; }
+  .wort { position: relative; font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--groesse, 190px);
+    line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; color: var(--fg); text-shadow: 0 4px 30px rgb(0 0 0 / .35); }
+  .strich { position: absolute; left: -4%; top: 52%; width: 108%; height: 0.09em; border-radius: 99px; background: var(--accent);
+    transform: rotate(-4deg); transform-origin: left center; box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 60%, transparent); }
+  .punkt { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); }
+</style>
+</head>
+<body>
+<!-- Große Wörter neben oder hinter dem Sprecher (am besten mit Ebene „hinter“). Werte über die Adresse:
+     links, rechts (Wörter mit | getrennt, je Seite höchstens drei; ein „-“ vorn streicht das Wort durch),
+     groesse (Pixel, Standard 190), breite (Anteil der Bildbreite je Spalte, Standard 0.3; die Schrift wird kleiner,
+     bis das breiteste Wort hineinpasst, damit es nicht hinter dem Kopf verschwindet), punkt (ja|nein), theme, dauer.
+     Beispiel: links=Ideen&rechts=-Geld|-Zeit -->
+<div id="root" data-composition-id="grosswort" data-start="0" data-duration="4" data-width="1920" data-height="1080"></div>
+<script>
+  const w = new URLSearchParams(location.search);
+  if (w.get('theme')) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = w.get('theme');
+    document.head.append(link);
+  }
+  const root = document.getElementById('root');
+  if (w.get('groesse')) root.style.setProperty('--groesse', `${Number(w.get('groesse'))}px`);
+  const worte = [];
+  for (const seite of ['links', 'rechts']) {
+    const liste = (w.get(seite) ?? (seite === 'links' && !w.has('rechts') ? 'Ideen' : '')).split('|').map((x) => x.trim()).filter(Boolean).slice(0, 3);
+    if (!liste.length) continue;
+    const spalte = document.createElement('div');
+    spalte.className = `spalte ${seite}`;
+    for (const roh of liste) {
+      const el = document.createElement('div');
+      el.className = 'wort';
+      el.textContent = roh.replace(/^-/, '');
+      if (roh.startsWith('-')) {
+        const s = document.createElement('div');
+        s.className = 'strich';
+        el.append(s);
+      }
+      spalte.append(el);
+      worte.push(el);
+    }
+    root.append(spalte);
+  }
+  let punkt = null;
+  if (w.get('punkt') !== 'nein' && worte[0]) {
+    punkt = document.createElement('div');
+    punkt.className = 'punkt';
+    worte[0].append(punkt);
+    gsap.set(punkt, { left: -6, top: -40 });
+  }
+  // Jede Spalte in ihren freien Streifen einpassen (Standard 30 % der Bildbreite je Seite).
+  const maxBreite = 1920 * Number(w.get('breite') ?? 0.3);
+  const einpassen = () => {
+    for (const spalte of root.querySelectorAll('.spalte')) {
+      spalte.style.fontSize = '';
+      const basis = parseFloat(getComputedStyle(spalte.querySelector('.wort')).fontSize);
+      const breitestes = Math.max(...[...spalte.querySelectorAll('.wort')].map((el) => el.scrollWidth));
+      if (breitestes > maxBreite) for (const el of spalte.querySelectorAll('.wort')) el.style.fontSize = `${Math.floor(basis * maxBreite / breitestes)}px`;
+    }
+  };
+  einpassen();
+  document.fonts?.ready.then(einpassen);
+  gsap.set('.spalte', { yPercent: -50 });
+
+  // Eins nach dem anderen: Wort für Wort, ein Strich erst, wenn sein Wort steht.
+  const dauer = Number(w.get('dauer') ?? 4);
+  const abspielen = w.has('abspielen');
+  const tl = gsap.timeline({ paused: !abspielen, repeat: abspielen ? -1 : 0, repeatDelay: 0.8 });
+  let t = 0;
+  for (const el of worte) {
+    tl.from(el, { y: 60, opacity: 0, duration: 0.45, ease: 'power3.out' }, t);
+    const strich = el.querySelector('.strich');
+    if (strich) tl.from(strich, { scaleX: 0, duration: 0.35, ease: 'power2.inOut' }, t + 0.45);
+    t += strich ? 0.85 : 0.4;
+  }
+  if (punkt) tl.from(punkt, { scale: 0, duration: 0.3, ease: 'back.out(3)' }, 0.3);
+  tl.to(root, { opacity: 0, duration: 0.4, ease: 'power2.in' }, dauer - 0.4);
+  window.__timelines = window.__timelines || {};
+  window.__timelines['grosswort'] = tl;
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "port": 4510,
+  "markenOrdner": [
+    "~/Marken"
+  ],
+  "stuecke": "~/Beitraege",
+  "grafik": "~/.studio/content/marken",
+  "funktionen": {
+    "board": false,
+    "design": false
+  }
+}

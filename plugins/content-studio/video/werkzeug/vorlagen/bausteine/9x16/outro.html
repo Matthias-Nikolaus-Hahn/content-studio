@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="../../theme.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  #root { position: relative; width: 100%; height: 100%; }
+  .buehne { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 96px; background: var(--bg); }
+  .text { font-family: var(--font-display); font-weight: var(--weight-display); font-size: 104px; line-height: 1.04; color: var(--fg); }
+  .hinweis { margin-top: 40px; font-family: var(--font-body); font-weight: var(--weight-body); font-size: 44px; color: var(--accent); }
+  .logo { position: absolute; left: 96px; bottom: 360px; max-width: 420px; max-height: 140px; }
+</style>
+</head>
+<body>
+<!-- Outro und Endkarte im Hochformat. Felder: text, hinweis. -->
+<div id="root" data-composition-id="outro" data-start="0" data-duration="2.5" data-width="1080" data-height="1920">
+  <section class="buehne clip" data-start="0" data-duration="2.5" data-track-index="0">
+    <div class="text" data-wert="text">Folg mir für mehr.</div>
+    <div class="hinweis" data-wert="hinweis">{{marke}}</div>
+    <img class="logo" src="{{logo-hell}}" alt="">
+  </section>
+</div>
+<script>
+  const werte = new URLSearchParams(location.search);
+  for (const el of document.querySelectorAll('[data-wert]')) if (werte.has(el.dataset.wert)) el.textContent = werte.get(el.dataset.wert);
+  const css = getComputedStyle(document.documentElement);
+  const beat = parseFloat(css.getPropertyValue('--dur-beat')) || 0.5;
+  const ease = css.getPropertyValue('--ease').trim() || 'power2.out';
+  const abspielen = werte.has('abspielen');
+  const tl = gsap.timeline({ paused: !abspielen, repeat: abspielen ? -1 : 0, repeatDelay: 0.8 });
+  tl.from('.buehne', { opacity: 0, duration: beat * 0.5, ease }, 0)
+    .from('.text', { y: 40, opacity: 0, duration: beat, ease }, beat * 0.2)
+    .from('.hinweis', { y: 20, opacity: 0, duration: beat, ease }, beat * 0.5)
+    .from(document.querySelectorAll('.logo'), { opacity: 0, duration: beat, ease }, beat * 0.8);
+  window.__timelines = window.__timelines || {};
+  window.__timelines['outro'] = tl;
+</script>
+</body>
+</html>

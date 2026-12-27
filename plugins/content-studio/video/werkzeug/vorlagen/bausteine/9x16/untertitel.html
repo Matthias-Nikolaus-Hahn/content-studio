@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="../../theme.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  #root { position: relative; width: 100%; height: 100%; }
+  #spur { position: absolute; left: 60px; right: 60px; bottom: 576px; height: 0; }
+  .block { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; visibility: hidden;
+    font-family: var(--font-body); font-weight: 800; font-size: 92px; line-height: 1.05; color: #ffffff;
+    -webkit-text-stroke: 4px rgb(0 0 0 / .75); paint-order: stroke fill; text-shadow: 0 6px 18px rgb(0 0 0 / .45); }
+</style>
+</head>
+<body>
+<!-- Untertitel im Hochformat: Blöcke aus den Wort-Zeitstempeln (cli.mjs untertitel bauen). Felder: bloecke (JSON), unten (Anteil der Höhe), dauer. Das gesprochene Wort leuchtet in --accent. -->
+<div id="root" data-composition-id="untertitel" data-start="0" data-duration="3" data-width="1080" data-height="1920">
+  <div id="spur" class="clip" data-start="0" data-duration="3" data-track-index="0"></div>
+</div>
+<script>
+  const werte = new URLSearchParams(location.search);
+  const BEISPIEL = [
+    { start: 0.2, ende: 1.3, woerter: [{ t: 'ZWEI', s: 0.2 }, { t: 'WÖRTER', s: 0.7 }] },
+    { start: 1.4, ende: 2.8, woerter: [{ t: 'PRO', s: 1.4 }, { t: 'BLOCK', s: 1.9 }] },
+  ];
+  const bloecke = werte.has('bloecke') ? JSON.parse(werte.get('bloecke')) : BEISPIEL;
+  const spur = document.getElementById('spur');
+  spur.style.bottom = Math.round(Number(werte.get('unten') ?? 0.3) * 1920) + 'px';
+  const akzent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#f3b554';
+  const abspielen = werte.has('abspielen');
+  const tl = gsap.timeline({ paused: !abspielen, repeat: abspielen ? -1 : 0, repeatDelay: 0.4 });
+  // Nur set und kurze fromTo: lässt sich auf jede Zeit setzen (Abnahme, HyperFrames).
+  bloecke.forEach((b) => {
+    const el = document.createElement('div');
+    el.className = 'block';
+    const spans = b.woerter.map((w) => Object.assign(document.createElement('span'), { textContent: w.t }));
+    spans.forEach((s, j) => (j ? el.append(' ', s) : el.append(s)));
+    spur.append(el);
+    tl.set(el, { visibility: 'visible' }, b.start)
+      .fromTo(el, { scale: 0.92 }, { scale: 1, duration: 0.08, ease: 'power2.out', immediateRender: false }, b.start)
+      .set(el, { visibility: 'hidden' }, b.ende);
+    b.woerter.forEach((w, j) => {
+      tl.set(spans[j], { color: akzent }, w.s);
+      if (j + 1 < b.woerter.length) tl.set(spans[j], { color: '#ffffff' }, b.woerter[j + 1].s);
+    });
+  });
+  const dauer = Number(werte.get('dauer') ?? document.getElementById('root').dataset.duration);
+  if (tl.duration() < dauer) tl.set({}, {}, dauer);
+  window.__timelines = window.__timelines || {};
+  window.__timelines['untertitel'] = tl;
+</script>
+</body>
+</html>

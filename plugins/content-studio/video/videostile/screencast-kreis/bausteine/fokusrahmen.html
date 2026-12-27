@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, height=1080">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+  #root { position: relative; width: 100%; height: 100%; }
+  .bereich { position: absolute; border-style: solid; }
+</style>
+</head>
+<body>
+<!-- Fokus auf eine Stelle des Bildschirms (video-stil.md): außen abgedunkelt, Rahmen um den Bereich.
+     Werte als Anteil des Bildes über die Adresse, im Projekt fest eingesetzt: x, y (linke obere Ecke), b, h,
+     farbe (mit %23 statt #), breite, radius, abdunkeln, dauer. Zoom und Entsättigen macht die Bildschirmspur. -->
+<div id="root" data-composition-id="fokusrahmen" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+  <div class="bereich clip" data-start="0" data-duration="4" data-track-index="0"></div>
+</div>
+<script>
+  const w = new URLSearchParams(location.search);
+  const zahl = (k, v) => (w.has(k) ? Number(w.get(k)) : v);
+  const B = 1920;
+  const H = 1080;
+  const el = document.querySelector('.bereich');
+  Object.assign(el.style, {
+    left: `${zahl('x', 0.3) * B}px`, top: `${zahl('y', 0.3) * H}px`, width: `${zahl('b', 0.4) * B}px`, height: `${zahl('h', 0.3) * H}px`,
+    borderColor: w.get('farbe') ?? '#d63a3a', borderWidth: `${Math.max(2, zahl('breite', 0.002) * B)}px`,
+    borderRadius: `${zahl('radius', 0.012) * B}px`, boxShadow: `0 0 0 4000px rgba(0, 0, 0, ${zahl('abdunkeln', 0.45)})`,
+  });
+  const dauer = zahl('dauer', 4);
+  const abspielen = w.has('abspielen');
+  const tl = gsap.timeline({ paused: !abspielen, repeat: abspielen ? -1 : 0, repeatDelay: 0.8 });
+  tl.from(el, { opacity: 0, scale: 1.04, duration: 0.5, ease: 'power2.out' }, 0)
+    .to(el, { opacity: 0, duration: 0.4, ease: 'power2.in' }, dauer - 0.4);
+  window.__timelines = window.__timelines || {};
+  window.__timelines['fokusrahmen'] = tl;
+</script>
+</body>
+</html>

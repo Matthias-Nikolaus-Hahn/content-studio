@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "stil": "kamera-kasten",
+  "name": "Kasten",
+  "reihenfolge": 1,
+  "beliebt": null,
+  "kurz": "Kamera als Hochkant-Kasten, daneben freie Fläche für Animationen und Listen.",
+  "formate": [
+    "16:9"
+  ],
+  "spuren": [
+    "kamera"
+  ],
+  "ebenen": [
+    "grund",
+    "kamera",
+    "einblendungen"
+  ],
+  "kamera": {
+    "ausschnitt": {
+      "x": 0.5,
+      "y": 0.45,
+      "zoom": 1
+    }
+  },
+  "kasten": {
+    "breite": 0.25,
+    "hoehe": 0.66,
+    "rand_x": 0.065,
+    "radius": 0.016,
+    "seite": "links",
+    "uebergang": 1.2,
+    "ausschnitt": {
+      "x": 0.5,
+      "y": 0.42,
+      "zoom": 1
+    },
+    "schatten": 0.35,
+    "flaeche": {
+      "abstand": 0.04,
+      "rand_y": 0.12,
+      "radius": 0.01
+    },
+    "grund": {
+      "farbe": "#0e0e10",
+      "bild": null
+    }
+  },
+  "bausteine": {},
+  "markenBausteine": [
+    "bauchbinde",
+    "kapitelkarte",
+    "intro",
+    "outro"
+  ]
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="../../theme.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  #root { position: relative; width: 100%; height: 100%; }
+  .buehne { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 48px; padding: 0 96px; text-align: center; background: var(--bg); }
+  .logo { max-width: 560px; max-height: 220px; }
+  .titel { font-family: var(--font-display); font-weight: var(--weight-display); font-size: 104px; line-height: 1.04; letter-spacing: -0.02em; color: var(--fg); }
+  .balken { width: 280px; height: 10px; border-radius: 5px; background: var(--gradient); }
+</style>
+</head>
+<body>
+<!-- Intro im Hochformat: Logo und Titel. Feld: titel. Reels brauchen meist keins (der Aufhänger ist der Anfang). -->
+<div id="root" data-composition-id="intro" data-start="0" data-duration="2" data-width="1080" data-height="1920">
+  <section class="buehne clip" data-start="0" data-duration="2" data-track-index="0">
+    <img class="logo" src="{{logo-hell}}" alt="">
+    <div class="titel" data-wert="titel">{{marke}}</div>
+    <div class="balken"></div>
+  </section>
+</div>
+<script>
+  const werte = new URLSearchParams(location.search);
+  for (const el of document.querySelectorAll('[data-wert]')) if (werte.has(el.dataset.wert)) el.textContent = werte.get(el.dataset.wert);
+  const css = getComputedStyle(document.documentElement);
+  const beat = parseFloat(css.getPropertyValue('--dur-beat')) || 0.5;
+  const ease = css.getPropertyValue('--ease').trim() || 'power2.out';
+  const abspielen = werte.has('abspielen');
+  const tl = gsap.timeline({ paused: !abspielen, repeat: abspielen ? -1 : 0, repeatDelay: 0.8 });
+  tl.from(document.querySelectorAll('.logo, .titel'), { y: 30, opacity: 0, duration: beat, ease, stagger: beat * 0.25 }, 0.1)
+    .from('.balken', { scaleX: 0, duration: beat, ease }, 0.1 + beat * 0.5)
+    .to('.buehne', { opacity: 0, duration: beat * 0.6, ease: 'power2.in' }, Math.max(tl.duration(), (Number(werte.get('dauer')) || 2) - beat * 0.6));
+  window.__timelines = window.__timelines || {};
+  window.__timelines['intro'] = tl;
+</script>
+</body>
+</html>

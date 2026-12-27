@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, height=1080">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  :root { --fg: #f4f2ee; --accent: #e8734f; --font-display: system-ui, sans-serif; --font-mono: ui-monospace, Menlo, monospace; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+  #root { position: relative; width: 100%; height: 100%; }
+  svg { position: absolute; inset: 0; }
+  .titel { position: absolute; left: 84px; top: 150px; font-family: var(--font-mono); font-size: 40px; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--fg); }
+  .titel b { color: var(--accent); font-weight: 400; margin-right: 26px; }
+</style>
+</head>
+<body>
+<!-- Linie, die sich über die ganze Bildbreite aufbaut, am besten mit Ebene „hinter“ (läuft hinter dem Sprecher durch).
+     Werte über die Adresse: punkte (Zahlen mit , getrennt, mindestens zwei), titel (kurz, optional), theme, dauer. -->
+<div id="root" data-composition-id="kurve" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+  <svg viewBox="0 0 1920 1080" aria-hidden="true">
+    <defs>
+      <linearGradient id="flaeche" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="var(--accent)" stop-opacity="0.28" />
+        <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
+      </linearGradient>
+      <filter id="glanz" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="10" /></filter>
+      <clipPath id="fenster"><rect id="fensterRect" x="0" y="0" width="0" height="1080" /></clipPath>
+    </defs>
+    <g id="raster" stroke="var(--fg)" stroke-opacity="0.22" stroke-width="2"></g>
+    <path id="unter" fill="url(#flaeche)" clip-path="url(#fenster)" />
+    <path id="schein" fill="none" stroke="var(--accent)" stroke-width="16" stroke-opacity="0.5" filter="url(#glanz)" stroke-linejoin="round" stroke-linecap="round" />
+    <path id="linie" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+  </svg>
+  <div class="titel"></div>
+</div>
+<script>
+  const w = new URLSearchParams(location.search);
+  if (w.get('theme')) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = w.get('theme');
+    document.head.append(link);
+  }
+  const titel = document.querySelector('.titel');
+  if (w.get('titel')) { titel.innerHTML = '<b>↗</b>'; titel.append(w.get('titel')); } else titel.remove();
+
+  const werte = (w.get('punkte') ?? '12,18,14,30,42,60,88').split(',').map(Number).filter(Number.isFinite);
+  const links = 84, rechts = 1900, oben = 280, unten = 900;
+  const lo = Math.min(...werte), hi = Math.max(...werte);
+  const pkt = werte.map((v, i) => [links + (i / (werte.length - 1)) * (rechts - links), unten - ((v - lo) / ((hi - lo) || 1)) * (unten - oben)]);
+  const d = pkt.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+  for (const id of ['linie', 'schein']) document.getElementById(id).setAttribute('d', d);
+  document.getElementById('unter').setAttribute('d', `${d} L${rechts},${unten + 60} L${links},${unten + 60} Z`);
+  const raster = document.getElementById('raster');
+  for (let i = 0; i < 4; i++) {
+    const y = 360 + i * 180;
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    Object.entries({ x1: links, x2: rechts, y1: y, y2: y }).forEach(([k, v]) => l.setAttribute(k, v));
+    raster.append(l);
+  }
+
+  const dauer = Number(w.get('dauer') ?? 5);
+  const abspielen = w.has('abspielen');
+  const laenge = document.getElementById('linie').getTotalLength();
+  gsap.set(['#linie', '#schein'], { strokeDasharray: laenge, strokeDashoffset: laenge });
+  const tl = gsap.timeline({ paused: !abspielen, repeat: abspielen ? -1 : 0, repeatDelay: 0.8 });
+  const zeichnen = Math.min(2.2, Math.max(1.2, dauer * 0.45));
+  tl.from('#raster line', { scaleX: 0, transformOrigin: 'left center', opacity: 0, duration: 0.5, stagger: 0.08, ease: 'power2.out' }, 0);
+  if (titel.isConnected) tl.from(titel, { x: -30, opacity: 0, duration: 0.45, ease: 'power2.out' }, 0.1);
+  tl.to(['#linie', '#schein'], { strokeDashoffset: 0, duration: zeichnen, ease: 'power2.inOut' }, 0.45)
+    .to('#fensterRect', { attr: { width: 1920 }, duration: zeichnen, ease: 'power2.inOut' }, 0.45)
+    .to('#root', { opacity: 0, duration: 0.45, ease: 'power2.in' }, dauer - 0.45);
+  window.__timelines = window.__timelines || {};
+  window.__timelines['kurve'] = tl;
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "Zitat",
+  "reihenfolge": 3,
+  "beschreibung": "Kundenstimme oder Zitat mit Name, Rolle und rundem Bild.",
+  "formate": ["post-hoch", "post-quadrat", "post-story"],
+  "varianten": ["dunkel", "hell"],
+  "felder": [
+    { "id": "zitat", "art": "text", "name": "Zitat", "max": 220, "pflicht": true, "hinweis": "Ohne Anführungszeichen. *Wort* betont ein Wort.", "beispiel": "Nach dem Relaunch verstehen Besucher endlich, was wir machen. Die Anfragen sind seitdem *deutlich* konkreter.", "beispielEn": "Since the relaunch, visitors finally understand what we do. Enquiries have become *much* more specific." },
+    { "id": "person", "art": "text", "name": "Name", "max": 40, "pflicht": true, "beispiel": "Vorname Nachname", "beispielEn": "First name Last name" },
+    { "id": "rolle", "art": "text", "name": "Rolle und Firma", "max": 60, "beispiel": "Inhaberin, Beispielpraxis", "beispielEn": "Owner, sample practice" },
+    { "id": "bild", "art": "bild", "name": "Bild der Person", "hinweis": "Quadratisch, mindestens 300 px. Ohne Bild stehen die Anfangsbuchstaben im Kreis." },
+    { "id": "absender", "art": "text", "name": "Absender", "max": 40, "vorgabe": "marke.name" },
+    { "id": "zusatz", "art": "text", "name": "Zeile rechts unten", "max": 40, "vorgabe": "marke.zusatz" }
+  ]
+}

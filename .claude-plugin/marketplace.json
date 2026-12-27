@@ -1,0 +1,14 @@
+{
+  "name": "content-studio-marktplatz",
+  "owner": {
+    "name": "Content Studio"
+  },
+  "description": "Content Studio für Claude Code",
+  "plugins": [
+    {
+      "name": "content-studio",
+      "source": "./plugins/content-studio",
+      "description": "Videos schneiden und Beiträge gestalten mit Claude Code"
+    }
+  ]
+}

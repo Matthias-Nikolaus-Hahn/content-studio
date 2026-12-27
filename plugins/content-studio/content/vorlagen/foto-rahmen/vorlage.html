@@ -1,0 +1,8 @@
+<main class="blatt foto-rahmen">
+  <header class="oben">{{> wer}}{{#kicker}}<p class="stichwort" data-feld="kicker">{{kicker}}</p>{{/kicker}}</header>
+  <figure class="bild">{{#bild}}<img src="{{bild}}" alt="" style="object-position: {{bildx}}% {{bildy}}%">{{/bild}}</figure>
+  <div class="unter">
+    <div class="worte" data-anpassen><h1 data-feld="titel">{{titel}}</h1></div>
+    {{#zusatz}}<span class="zusatz" data-feld="zusatz">{{zusatz}}</span>{{/zusatz}}
+  </div>
+</main>

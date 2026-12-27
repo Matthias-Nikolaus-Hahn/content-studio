@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "stil": "reel",
+  "name": "Talking Head",
+  "reihenfolge": 6,
+  "beliebt": 1,
+  "kurz": "Gesicht im Vollbild, große Wort-Untertitel, Punch-ins im Wechsel. Der Klassiker.",
+  "formate": [
+    "9:16"
+  ],
+  "spuren": [
+    "kamera"
+  ],
+  "ebenen": [
+    "kamera",
+    "untertitel",
+    "einblendungen"
+  ],
+  "kamera": {
+    "ausschnitt": {
+      "x": 0.5,
+      "y": 0.4,
+      "zoom": 1
+    }
+  },
+  "wechsel": {
+    "zoom": 1.12
+  },
+  "punchIn": {
+    "zoom": 1.25,
+    "fahrt": 0.15,
+    "hoechstensJeMinute": 6
+  },
+  "luftMs": 40,
+  "aufhaenger": {
+    "bis": 2
+  },
+  "untertitel": {
+    "woerter": 2,
+    "hoechstens": 3,
+    "mindestens": 0.35,
+    "pause": 0.3,
+    "grossbuchstaben": true,
+    "unten": 0.3
+  },
+  "endkarte": {
+    "baustein": "outro",
+    "dauer": 2.5
+  },
+  "bausteine": {},
+  "markenBausteine": [
+    "bauchbinde",
+    "outro",
+    "untertitel"
+  ],
+  "reel": {
+    "aufteilung": "vollbild",
+    "untertitel": {
+      "mitte": 0.67
+    }
+  }
+}

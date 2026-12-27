@@ -1,0 +1,15 @@
+{
+  "name": "Titelbild",
+  "reihenfolge": 7,
+  "beschreibung": "Titel groß, auf Wunsch ein Bild rechts. Für Vorschaubilder von Videos und für Blogbeiträge.",
+  "formate": ["titel-youtube", "titel-blog"],
+  "varianten": ["dunkel", "hell"],
+  "felder": [
+    { "id": "kicker", "art": "text", "name": "Zeile darüber", "max": 30, "beispiel": "Dein Thema", "beispielEn": "Your topic" },
+    { "id": "titel", "art": "text", "name": "Titel", "max": 55, "pflicht": true, "hinweis": "Kurz halten, das Bild wird oft klein gezeigt. *Wort* betont ein Wort.", "beispiel": "Deine Startseite in *zehn Sekunden*", "beispielEn": "Your homepage in *ten seconds*" },
+    { "id": "zeile", "art": "text", "name": "Zeile darunter", "max": 70 },
+    { "id": "bild", "art": "bild", "name": "Bild rechts", "hinweis": "Hochformat oder quadratisch, mindestens 800 px hoch. Ohne Bild läuft der Titel über die ganze Breite." },
+    { "id": "absender", "art": "text", "name": "Absender", "max": 40, "vorgabe": "marke.name" },
+    { "id": "zusatz", "art": "text", "name": "Zeile rechts unten", "max": 40, "vorgabe": "marke.zusatz" }
+  ]
+}

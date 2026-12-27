@@ -1,0 +1,40 @@
+.ankuendigung { gap: calc(4.4 * var(--e)); }
+.ankuendigung .bild { flex: none; height: calc(44 * var(--e)); border-radius: var(--ecke-bild); overflow: hidden; background: var(--c-flaeche); }
+.ankuendigung .bild img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.ankuendigung .mitte { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: calc(2.8 * var(--e) * var(--skala)); }
+.ankuendigung h1 {
+  font-family: var(--f-titel);
+  font-weight: var(--g-titel);
+  font-size: calc(6.6 * var(--e) * var(--skala));
+  line-height: 1.07;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+.ankuendigung .zeile { font-size: calc(3.4 * var(--e) * var(--skala)); line-height: 1.32; color: var(--c-gedaempft); text-wrap: pretty; max-width: 100%; }
+.ankuendigung .termin {
+  display: flex;
+  align-items: center;
+  gap: calc(1.6 * var(--e));
+  margin-top: calc(0.8 * var(--e));
+  padding: calc(1.5 * var(--e)) calc(3 * var(--e));
+  border: calc(0.16 * var(--e)) solid var(--c-linie);
+  border-radius: var(--ecke-knopf);
+  background: var(--c-flaeche);
+  font-size: calc(3 * var(--e) * var(--skala));
+  font-weight: 600;
+  line-height: 1.2;
+}
+.ankuendigung .termin .punkt { flex: none; width: calc(1.5 * var(--e)); height: calc(1.5 * var(--e)); border-radius: 50%; background: var(--verlauf); }
+/* Ohne Bild trägt der Titel das Stück. */
+.ankuendigung:not(:has(.bild)) h1 { font-size: calc(9 * var(--e) * var(--skala)); }
+.ankuendigung:not(:has(.bild)) .zeile { font-size: calc(3.8 * var(--e) * var(--skala)); }
+[data-format="post-quadrat"] .ankuendigung { gap: calc(3.4 * var(--e)); }
+[data-format="post-quadrat"] .ankuendigung .bild { height: calc(30 * var(--e)); }
+[data-format="post-quadrat"] .ankuendigung h1 { font-size: calc(5.2 * var(--e) * var(--skala)); }
+[data-format="post-quadrat"] .ankuendigung .zeile { font-size: calc(2.9 * var(--e) * var(--skala)); }
+[data-format="post-quadrat"] .ankuendigung:not(:has(.bild)) h1 { font-size: calc(7.6 * var(--e) * var(--skala)); }
+[data-format="post-story"] .ankuendigung .bild { height: calc(54 * var(--e)); }
+[data-format="post-story"] .ankuendigung h1 { font-size: calc(7.4 * var(--e) * var(--skala)); }
+[data-format="post-story"] .ankuendigung:not(:has(.bild)) h1 { font-size: calc(10.4 * var(--e) * var(--skala)); }

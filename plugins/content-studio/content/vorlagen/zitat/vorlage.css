@@ -1,0 +1,43 @@
+.zitat .mitte { display: flex; flex-direction: column; justify-content: center; gap: calc(4.4 * var(--e) * var(--skala)); }
+.zitat .zeichen {
+  align-self: flex-start;
+  font-family: var(--f-titel);
+  font-weight: var(--g-titel);
+  font-size: calc(24 * var(--e) * var(--skala));
+  line-height: 0.74;
+  height: calc(9.5 * var(--e) * var(--skala));
+  background: var(--verlauf);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.zitat blockquote {
+  font-family: var(--f-titel);
+  font-weight: 500;
+  font-size: calc(6.6 * var(--e) * var(--skala));
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.zitat .person { display: flex; align-items: center; gap: calc(2.8 * var(--e)); }
+.zitat .kopf {
+  flex: none;
+  width: calc(10 * var(--e) * var(--skala));
+  height: calc(10 * var(--e) * var(--skala));
+  border-radius: 50%;
+  object-fit: cover;
+}
+.zitat .kuerzel {
+  display: grid;
+  place-items: center;
+  background: var(--c-flaeche);
+  border: calc(0.16 * var(--e)) solid var(--c-linie);
+  font-weight: 600;
+  font-size: calc(3.4 * var(--e) * var(--skala));
+}
+.zitat .wer { display: flex; flex-direction: column; gap: calc(0.4 * var(--e)); font-size: calc(3 * var(--e) * var(--skala)); line-height: 1.25; min-width: 0; }
+.zitat .wer strong { font-weight: 600; }
+.zitat .wer span { color: var(--c-gedaempft); }
+[data-format="post-quadrat"] .zitat blockquote { font-size: calc(5 * var(--e) * var(--skala)); }
+[data-format="post-quadrat"] .zitat .zeichen { font-size: calc(19 * var(--e) * var(--skala)); height: calc(7.5 * var(--e) * var(--skala)); }

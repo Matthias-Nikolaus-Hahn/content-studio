@@ -1,0 +1,11 @@
+<main class="blatt titelbild">
+  <div class="links">
+    <div class="mitte" data-anpassen>
+      {{#kicker}}<p class="kicker" data-feld="kicker">{{kicker}}</p>{{/kicker}}
+      <h1 data-feld="titel">{{titel}}</h1>
+      {{#zeile}}<p class="zeile" data-feld="zeile">{{zeile}}</p>{{/zeile}}
+    </div>
+    {{> absender}}
+  </div>
+  {{#bild}}<figure class="bild"><img src="{{bild}}" alt=""></figure>{{/bild}}
+</main>

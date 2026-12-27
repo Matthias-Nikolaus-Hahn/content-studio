@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  :root { --bg: #161616; --fg: #ffffff; --accent: #f3b554; --font-display: system-ui, sans-serif; --weight-display: 700; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  #root { position: relative; width: 100%; height: 100%; }
+  .karte { position: absolute; left: 50%; top: 346px; padding: 22px 64px; border-radius: 22px; background: var(--accent); color: var(--bg);
+    font-family: var(--font-display); font-weight: var(--weight-display); font-size: 118px; line-height: 1; white-space: nowrap; }
+</style>
+<link rel="stylesheet" href="../../theme.css">
+</head>
+<body>
+<!-- Listenkarte des Stils reel-ohne-gesicht, je Listenpunkt eine. Felder: text (etwa „Nr. 2“), oben (Anteil der Höhe, Standard 0.18), dauer. -->
+<div id="root" data-composition-id="karte" data-start="0" data-duration="3" data-width="1080" data-height="1920">
+  <div class="karte clip" data-start="0" data-duration="3" data-track-index="0"></div>
+</div>
+<script>
+  const w = new URLSearchParams(location.search);
+  const karte = document.querySelector('.karte');
+  karte.textContent = w.get('text') ?? 'Nr. 2';
+  karte.style.top = Math.round(Number(w.get('oben') ?? 0.18) * 1920) + 'px';
+  gsap.set(karte, { xPercent: -50 });
+  const dauer = Number(w.get('dauer') ?? 3);
+  const abspielen = w.has('abspielen');
+  const tl = gsap.timeline({ paused: !abspielen, repeat: abspielen ? -1 : 0, repeatDelay: 0.6 });
+  tl.from(karte, { scale: 0.7, opacity: 0, duration: 0.35, ease: 'back.out(2)' }, 0)
+    .to(karte, { opacity: 0, duration: 0.25, ease: 'power2.in' }, dauer - 0.25);
+  window.__timelines = window.__timelines || {};
+  window.__timelines['karte'] = tl;
+</script>
+</body>
+</html>

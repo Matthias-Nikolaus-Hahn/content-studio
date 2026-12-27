@@ -1,0 +1,14 @@
+{
+  "name": "Banner",
+  "reihenfolge": 6,
+  "beschreibung": "Profilbanner: ein Satz, eine Zeile darunter, rechts Absender und Stichworte. Der Text bleibt im sicheren Bereich der Plattform.",
+  "formate": ["banner-linkedin", "banner-linkedin-seite", "banner-youtube", "banner-facebook", "banner-x"],
+  "varianten": ["dunkel", "hell"],
+  "felder": [
+    { "id": "titel", "art": "text", "name": "Satz", "max": 60, "pflicht": true, "hinweis": "*Wort* betont ein Wort.", "beispiel": "Ein Satz, der in *zehn Sekunden* sagt, was du machst.", "beispielEn": "One line that says in *ten seconds* what you do." },
+    { "id": "zeile", "art": "text", "name": "Zeile darunter", "max": 70, "beispiel": "Was du anbietest und für wen", "beispielEn": "What you offer and who it is for" },
+    { "id": "stichworte", "art": "liste", "name": "Stichworte", "maxZeilen": 3, "hinweis": "Eine Zeile je Stichwort, höchstens drei.", "beispiel": "Thema eins\nThema zwei\nThema drei", "beispielEn": "Topic one\nTopic two\nTopic three" },
+    { "id": "absender", "art": "text", "name": "Absender", "max": 40, "vorgabe": "marke.name" },
+    { "id": "zusatz", "art": "text", "name": "Zeile beim Absender", "max": 40, "vorgabe": "marke.zusatz" }
+  ]
+}

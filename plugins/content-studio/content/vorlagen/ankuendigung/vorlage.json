@@ -1,0 +1,16 @@
+{
+  "name": "Ankündigung",
+  "reihenfolge": 4,
+  "beschreibung": "Bild oben, Titel, kurze Zeile und auf Wunsch ein Termin. Für ein neues Video, einen Beitrag oder eine Veranstaltung.",
+  "formate": ["post-hoch", "post-quadrat", "post-story"],
+  "varianten": ["dunkel", "hell"],
+  "felder": [
+    { "id": "bild", "art": "bild", "name": "Bild", "hinweis": "Querformat, mindestens 1000 px breit. Ohne Bild rückt der Text in die Mitte und wird größer." },
+    { "id": "kicker", "art": "text", "name": "Zeile darüber", "max": 36, "beispiel": "Neuer Beitrag", "beispielEn": "New post" },
+    { "id": "titel", "art": "text", "name": "Titel", "max": 80, "pflicht": true, "hinweis": "*Wort* betont ein Wort.", "beispiel": "Was eine Startseite in *zehn Sekunden* klären muss", "beispielEn": "What a homepage has to answer in *ten seconds*" },
+    { "id": "zeile", "art": "text", "name": "Kurze Zeile", "max": 110, "beispiel": "Drei Fragen, die jeder Besucher mitbringt, und wie du sie gleich oben beantwortest.", "beispielEn": "Three questions every visitor brings along, and how to answer them right at the top." },
+    { "id": "termin", "art": "text", "name": "Termin oder Hinweis", "max": 40, "hinweis": "Zum Beispiel ein Datum oder „Jetzt im Blog“. Leer lassen, wenn es keinen gibt.", "beispiel": "Jetzt im Blog", "beispielEn": "Now on the blog" },
+    { "id": "absender", "art": "text", "name": "Absender", "max": 40, "vorgabe": "marke.name" },
+    { "id": "zusatz", "art": "text", "name": "Zeile rechts unten", "max": 40, "vorgabe": "marke.zusatz" }
+  ]
+}

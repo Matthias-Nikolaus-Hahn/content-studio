@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "stil": "screencast-kreis",
+  "name": "Kreis",
+  "reihenfolge": 3,
+  "beliebt": null,
+  "kurz": "Bildschirm vollflächig, Kamera als Kreis unten rechts, Zoom und Fokusrahmen.",
+  "formate": [
+    "16:9",
+    "9:16"
+  ],
+  "spuren": [
+    "bildschirm",
+    "kamera"
+  ],
+  "ebenen": [
+    "bildschirm",
+    "fokus",
+    "kamera",
+    "einblendungen"
+  ],
+  "kreis": {
+    "form": "kreis",
+    "groesse": 0.189,
+    "rand_x": 0.018,
+    "rand_y": 0.032,
+    "ecke": "unten-rechts",
+    "rahmen": {
+      "farbe": "#ffffff",
+      "breite": 0.002
+    },
+    "ausschnitt": {
+      "x": 0.5,
+      "y": 0.42,
+      "zoom": 1.15
+    },
+    "schatten": 0.25,
+    "kasten": {
+      "breite": 0.26,
+      "verhaeltnis": 1.7778,
+      "radius": 0.012
+    }
+  },
+  "fokus": {
+    "zoom": 1.6,
+    "fahrt": 0.6,
+    "abdunkeln": 0.45,
+    "entsaettigen": 0.3,
+    "rahmen": {
+      "farbe": "#d63a3a",
+      "breite": 0.002,
+      "radius": 0.012
+    }
+  },
+  "hochformat": {
+    "bildschirm": 0.5,
+    "bildschirmAusschnitt": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1
+    },
+    "kameraAusschnitt": {
+      "x": 0.5,
+      "y": 0.42,
+      "zoom": 1
+    }
+  },
+  "bausteine": {
+    "fokusrahmen": "bausteine/fokusrahmen.html"
+  },
+  "markenBausteine": [
+    "bauchbinde",
+    "kapitelkarte",
+    "intro",
+    "outro"
+  ]
+}

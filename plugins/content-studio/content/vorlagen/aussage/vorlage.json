@@ -1,0 +1,13 @@
+{
+  "name": "Aussage",
+  "reihenfolge": 1,
+  "beschreibung": "Ein Satz, groß. Ein Wort darf betont sein, unten steht der Absender.",
+  "formate": ["post-hoch", "post-quadrat", "post-story"],
+  "varianten": ["dunkel", "hell"],
+  "felder": [
+    { "id": "kicker", "art": "text", "name": "Zeile darüber", "max": 36, "beispiel": "Dein Thema", "beispielEn": "Your topic" },
+    { "id": "titel", "art": "text", "name": "Aussage", "max": 110, "pflicht": true, "hinweis": "*Wort* betont ein Wort.", "beispiel": "Eine gute Website erklärt in zehn Sekunden, *für wen* sie da ist.", "beispielEn": "A good website tells you in ten seconds *who* it is for." },
+    { "id": "absender", "art": "text", "name": "Absender", "max": 40, "vorgabe": "marke.name" },
+    { "id": "zusatz", "art": "text", "name": "Zeile rechts unten", "max": 40, "vorgabe": "marke.zusatz" }
+  ]
+}

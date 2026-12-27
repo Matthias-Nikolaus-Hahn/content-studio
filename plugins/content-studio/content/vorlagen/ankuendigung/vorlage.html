@@ -1,0 +1,10 @@
+<main class="blatt ankuendigung">
+  {{#bild}}<figure class="bild"><img src="{{bild}}" alt=""></figure>{{/bild}}
+  <div class="mitte" data-anpassen>
+    {{#kicker}}<p class="kicker" data-feld="kicker">{{kicker}}</p>{{/kicker}}
+    <h1 data-feld="titel">{{titel}}</h1>
+    {{#zeile}}<p class="zeile" data-feld="zeile">{{zeile}}</p>{{/zeile}}
+    {{#termin}}<p class="termin" data-feld="termin"><span class="punkt" aria-hidden="true"></span>{{termin}}</p>{{/termin}}
+  </div>
+  {{> absender}}
+</main>

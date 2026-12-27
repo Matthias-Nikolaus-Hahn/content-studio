@@ -1,0 +1,11 @@
+<main class="blatt foto-bogen">
+  {{> absender}}
+  <div class="worte" data-anpassen>
+    {{#kicker}}<p class="stichwort" data-feld="kicker">{{kicker}}</p>{{/kicker}}
+    <h1 data-feld="titel">{{titel}}</h1>
+  </div>
+  <div class="bogen">
+    <figure class="form">{{#bild}}<img src="{{bild}}" alt="" style="object-position: {{bildx}}% {{bildy}}%">{{/bild}}</figure>
+    {{#hinweis}}<p class="punkt"><span data-feld="hinweis">{{hinweis}}</span></p>{{/hinweis}}
+  </div>
+</main>

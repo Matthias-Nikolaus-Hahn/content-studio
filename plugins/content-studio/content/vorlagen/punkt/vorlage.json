@@ -1,0 +1,15 @@
+{
+  "name": "Punkt",
+  "reihenfolge": 5,
+  "beschreibung": "Große Nummer, Überschrift und ein kurzer Absatz. Gedacht als Seite im Karussell, geht auch als einzelner Post.",
+  "formate": ["post-hoch", "post-quadrat", "post-story"],
+  "varianten": ["dunkel", "hell"],
+  "felder": [
+    { "id": "kicker", "art": "text", "name": "Zeile darüber", "max": 36 },
+    { "id": "nummer", "art": "text", "name": "Nummer", "max": 3, "hinweis": "Zum Beispiel 01. Leer lassen, wenn die Seite keine Nummer braucht.", "beispiel": "01", "beispielEn": "01" },
+    { "id": "titel", "art": "text", "name": "Überschrift", "max": 60, "pflicht": true, "hinweis": "*Wort* betont ein Wort.", "beispiel": "Für wen ist das hier?", "beispielEn": "Who is this for?" },
+    { "id": "text", "art": "text", "name": "Text", "max": 220, "beispiel": "Sag im ersten Satz, wem du hilfst. Wer sich angesprochen fühlt, liest weiter. Alle anderen dürfen gehen, und das ist gut so.", "beispielEn": "Say in your first sentence who you help. People who feel addressed keep reading. Everyone else may leave, and that is fine." },
+    { "id": "absender", "art": "text", "name": "Absender", "max": 40, "vorgabe": "marke.name" },
+    { "id": "zusatz", "art": "text", "name": "Zeile rechts unten", "max": 40, "vorgabe": "marke.zusatz" }
+  ]
+}

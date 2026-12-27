@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "stil": "reel-ecke",
+  "name": "Bild im Bild",
+  "reihenfolge": 17,
+  "beliebt": null,
+  "kurz": "Inhalt bleibt groß, das Gesicht klein oben in der Ecke. Gut für Reaktionen.",
+  "spuren": [
+    "bildschirm",
+    "kamera"
+  ],
+  "ebenen": [
+    "bildschirm",
+    "kamera",
+    "untertitel",
+    "einblendungen"
+  ],
+  "kamera": {
+    "ausschnitt": {
+      "x": 0.5,
+      "y": 0.4,
+      "zoom": 1
+    }
+  },
+  "bildschirm": {
+    "ausschnitt": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1
+    }
+  },
+  "reel": {
+    "aufteilung": "ecke",
+    "ecke": {
+      "breite": 0.36,
+      "hoehe": 0.25,
+      "rand_x": 0.05,
+      "oben": 0.13,
+      "radius": 0.04,
+      "rand": 0.006,
+      "randFarbe": "#ffffff",
+      "seite": "rechts"
+    },
+    "untertitel": {
+      "mitte": 0.6
+    }
+  },
+  "formate": [
+    "9:16"
+  ],
+  "luftMs": 40,
+  "aufhaenger": {
+    "bis": 2
+  },
+  "untertitel": {
+    "woerter": 2,
+    "hoechstens": 3,
+    "mindestens": 0.35,
+    "pause": 0.3,
+    "grossbuchstaben": true,
+    "unten": 0.37
+  },
+  "endkarte": {
+    "baustein": "outro",
+    "dauer": 2.5
+  },
+  "bausteine": {},
+  "markenBausteine": [
+    "bauchbinde",
+    "outro",
+    "untertitel"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "stil": "reel-vordergrund",
+  "name": "Green Screen",
+  "reihenfolge": 12,
+  "beliebt": 3,
+  "kurz": "Die Person steht freigestellt unten, dahinter das, worüber sie spricht.",
+  "spuren": [
+    "kamera",
+    "bildschirm"
+  ],
+  "ebenen": [
+    "bildschirm",
+    "kamera",
+    "untertitel",
+    "einblendungen"
+  ],
+  "kamera": {
+    "ausschnitt": {
+      "x": 0.5,
+      "y": 0.35,
+      "zoom": 1
+    }
+  },
+  "bildschirm": {
+    "ausschnitt": {
+      "x": 0.5,
+      "y": 0.3,
+      "zoom": 1
+    }
+  },
+  "reel": {
+    "aufteilung": "vordergrund",
+    "hintergrund": "bildschirm",
+    "person": {
+      "breite": 1,
+      "hoehe": 0.56,
+      "weich": 0.12
+    },
+    "abdunkeln": 0.15,
+    "freistellen": "person",
+    "untertitel": {
+      "mitte": 0.5
+    }
+  },
+  "formate": [
+    "9:16"
+  ],
+  "luftMs": 40,
+  "aufhaenger": {
+    "bis": 2
+  },
+  "untertitel": {
+    "woerter": 2,
+    "hoechstens": 3,
+    "mindestens": 0.35,
+    "pause": 0.3,
+    "grossbuchstaben": true,
+    "unten": 0.47
+  },
+  "endkarte": {
+    "baustein": "outro",
+    "dauer": 2.5
+  },
+  "bausteine": {},
+  "markenBausteine": [
+    "bauchbinde",
+    "outro",
+    "untertitel"
+  ]
+}

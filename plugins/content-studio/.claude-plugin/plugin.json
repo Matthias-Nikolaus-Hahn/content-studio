@@ -1,0 +1,8 @@
+{
+  "name": "content-studio",
+  "version": "0.2.0",
+  "description": "Videos schneiden und Beiträge gestalten mit Claude Code, im eigenen Design",
+  "author": {
+    "name": "Content Studio"
+  }
+}

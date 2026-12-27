@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "stil": "nur-bildschirm",
+  "name": "Bildschirm",
+  "reihenfolge": 5,
+  "beliebt": null,
+  "kurz": "Nur die Bildschirmaufnahme, ganz gezeigt und eingepasst.",
+  "formate": [
+    "16:9"
+  ],
+  "spuren": [
+    "bildschirm"
+  ],
+  "ebenen": [
+    "bildschirm",
+    "einblendungen"
+  ],
+  "bildschirm": {
+    "ausschnitt": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1
+    }
+  },
+  "bausteine": {},
+  "markenBausteine": [
+    "bauchbinde",
+    "kapitelkarte",
+    "intro",
+    "outro"
+  ]
+}

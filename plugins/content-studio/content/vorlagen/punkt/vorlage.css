@@ -1,0 +1,28 @@
+.punkt .mitte { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: calc(3.6 * var(--e) * var(--skala)); }
+.punkt .nummer {
+  font-family: var(--f-titel);
+  font-weight: var(--g-titel);
+  font-size: calc(21 * var(--e) * var(--skala));
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  background: var(--verlauf);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.06em;
+}
+.punkt h1 {
+  font-family: var(--f-titel);
+  font-weight: var(--g-titel);
+  font-size: calc(7.6 * var(--e) * var(--skala));
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+.punkt .text { font-size: calc(4 * var(--e) * var(--skala)); line-height: 1.36; color: var(--c-gedaempft); text-wrap: pretty; max-width: 100%; }
+[data-format="post-quadrat"] .punkt .nummer { font-size: calc(15 * var(--e) * var(--skala)); }
+[data-format="post-quadrat"] .punkt h1 { font-size: calc(6.2 * var(--e) * var(--skala)); }
+[data-format="post-quadrat"] .punkt .text { font-size: calc(3.4 * var(--e) * var(--skala)); }
