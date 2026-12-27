@@ -6,12 +6,19 @@ Du brauchst Claude Code mit eigenem Abo und einen Mac. Windows ist vorbereitet, 
 
 ## Installieren
 
-In Claude Code nacheinander eingeben, `<quelle>` ist die Adresse, die du bekommen hast (zum Beispiel `name/content-studio`). Du brauchst dafür ein GitHub-Konto mit Zugang und musst auf deinem Rechner bei GitHub angemeldet sein. Klappt das Laden nicht, schreib Claude: „Melde mich bei GitHub an.“
+In Claude Code nacheinander eingeben:
 
 ```
-/plugin marketplace add <quelle>
+/plugin marketplace add Matthias-Nikolaus-Hahn/content-studio
+```
+
+```
 /plugin install content-studio@content-studio-marktplatz
 ```
+
+Ein GitHub-Konto brauchst du dafür nicht. Meldet dein Mac, dass Git oder die „Befehlszeilen-Entwicklertools“ fehlen, stimm der Installation zu und gib den ersten Befehl danach noch einmal ein.
+
+Hast du stattdessen eine ZIP-Datei bekommen, entpack sie und leg den Ordner `content-studio` in deinen Benutzerordner (auf dem Mac der Ordner mit deinem Namen). Lass ihn dort liegen und nimm als ersten Befehl `/plugin marketplace add ~/content-studio`.
 
 Claude Code neu starten und `/content-studio:einrichten` eingeben. Claude fragt nach Sprache und Bereichen, prüft, was fehlt, und fragt vor jedem Installieren.
 
@@ -39,6 +46,12 @@ Das Studio selbst läuft im Browser unter http://localhost:4560, nur auf deinem 
 
 Marken in `~/Marken`, Videos in `~/Videoprojekte`, Beiträge in `~/Beitraege`, Einstellungen in `~/.studio` und `~/.video-studio`. Ein Update ändert dort nichts.
 
-Aktualisieren: `/plugin marketplace update content-studio-marktplatz`, danach Claude Code neu starten.
+## Aktualisieren
+
+Schreib Claude: „Aktualisiere Content Studio.“ Danach Claude Code neu starten. Arbeitest du mit einer ZIP-Datei, lade vorher die neue herunter.
 
 Das Transkribieren läuft auf deinem Rechner. Transkript, einzelne Standbilder und die Texte deiner Beiträge gehen bei der Arbeit an Claude.
+
+## Rechte
+
+Alle Rechte vorbehalten. Du darfst Content Studio für dich und dein Unternehmen nutzen, auch für Videos und Beiträge deiner Kunden. Verkaufen, verändert veröffentlichen oder unter anderem Namen weitergeben darfst du es nur mit Erlaubnis des Anbieters. Für mitgelieferte Teile anderer gelten deren Lizenzen, sie stehen in `plugins/content-studio/LIZENZEN.md`.

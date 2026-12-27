@@ -6,12 +6,19 @@ You need Claude Code with your own subscription and a Mac. Windows is prepared b
 
 ## Install
 
-Enter these in Claude Code one after the other. `<source>` is the address you received (for example `name/content-studio`). You need a GitHub account with access and have to be signed in to GitHub on your computer. If loading fails, tell Claude: “Sign me in to GitHub.”
+Enter these in Claude Code one after the other:
 
 ```
-/plugin marketplace add <source>
+/plugin marketplace add Matthias-Nikolaus-Hahn/content-studio
+```
+
+```
 /plugin install content-studio@content-studio-marktplatz
 ```
+
+You do not need a GitHub account. If your Mac says that Git or the “command line developer tools” are missing, agree to install them and then enter the first command again.
+
+If you received a ZIP file instead, unpack it and put the folder `content-studio` into your home folder (on a Mac, the folder with your name). Leave it there and use `/plugin marketplace add ~/content-studio` as the first command.
 
 Restart Claude Code and enter `/content-studio:einrichten`. Claude asks for your language and what you want to make, checks what is missing and asks before installing anything.
 
@@ -41,6 +48,12 @@ The studio itself runs in your browser at http://localhost:4560, only on your co
 
 Brands in `~/Marken`, videos in `~/Videoprojekte`, posts in `~/Beitraege`, settings in `~/.studio` and `~/.video-studio`. An update changes nothing there.
 
-To update: `/plugin marketplace update content-studio-marktplatz`, then restart Claude Code.
+## Update
+
+Tell Claude: “Update Content Studio.” Then restart Claude Code. If you use a ZIP file, download the new one first.
 
 Transcription runs on your computer. The transcript, single still images and the texts of your posts go to Claude while you work.
+
+## Rights
+
+All rights reserved. You may use Content Studio for yourself and your company, including videos and posts for your own clients. Selling it, publishing modified versions or passing it on under another name requires permission from the provider. Parts by others are covered by their own licenses, listed in `plugins/content-studio/LIZENZEN.md`.

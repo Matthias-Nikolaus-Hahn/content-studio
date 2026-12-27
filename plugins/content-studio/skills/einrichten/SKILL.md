@@ -1,6 +1,6 @@
 ---
 name: einrichten
-description: Richtet Content Studio auf diesem Rechner ein oder rüstet einen Bereich nach. Fragt zuerst nach Deutsch oder Englisch, dann nach Videos, Beiträgen oder beidem, prüft, was fehlt, installiert nach Rückfrage und hilft bei der ersten Marke. Auch zum Reparieren. Auslöser: „Content Studio einrichten“, „Richte im Studio den Bereich Video ein“, „Richte im Studio den Bereich Beiträge ein“, „Studio startet nicht“, „Programm fehlt“, “set up the studio”, “set up the video section”, “set up the posts section”.
+description: Richtet Content Studio auf diesem Rechner ein oder rüstet einen Bereich nach. Fragt zuerst nach Deutsch oder Englisch, dann nach Videos, Beiträgen oder beidem, prüft, was fehlt, installiert nach Rückfrage und hilft bei der ersten Marke. Auch zum Reparieren und Aktualisieren. Auslöser: „Content Studio einrichten“, „Richte im Studio den Bereich Video ein“, „Richte im Studio den Bereich Beiträge ein“, „Studio startet nicht“, „Aktualisiere Content Studio“, “update Content Studio”, „Programm fehlt“, “set up the studio”, “set up the video section”, “set up the posts section”.
 ---
 
 # Content Studio einrichten
@@ -8,6 +8,13 @@ description: Richtet Content Studio auf diesem Rechner ein oder rüstet einen Be
 `HU` steht für `node "${CLAUDE_PLUGIN_ROOT}/huelle/server/cli.mjs"`, `CLI` für `node "${CLAUDE_PLUGIN_ROOT}/video/werkzeug/cli.mjs"`. In Befehlen immer die vollen Pfade einsetzen. Jeder Befehl gibt eine JSON-Zeile aus.
 
 Sprich die Person mit Du an, in einfachen Worten. Melde Ergebnisse, keine Zwischenstände. Installiert wird nur nach einem klaren Ja. Vorhandenes bleibt, wie es ist. Die Einrichtung lässt sich jederzeit wiederholen und macht dort weiter, wo etwas fehlt.
+
+## Aktualisieren
+Nur wenn die Person danach fragt, dann statt der Einrichtung:
+1. `claude plugin marketplace list --json` zeigt bei `content-studio-marktplatz`, ob die Quelle ein Ordner oder GitHub ist.
+2. Bei einem Ordner in `~/Downloads` nach der neuesten `content-studio-*.zip` oder einem schon entpackten Ordner `content-studio` suchen (auch `content-studio 2`). Die Nummer steht in `plugins/content-studio/.claude-plugin/plugin.json`. Ist sie nicht höher als die bisherige, das sagen und aufhören. Sonst die ZIP-Datei in einen leeren Zwischenordner entpacken, den bisherigen Ordner in `content-studio-alt` umbenennen und den neuen an dieselbe Stelle legen. Gibt es `content-studio-alt` schon, vorher fragen, ob er weg kann.
+3. `claude plugin marketplace update content-studio-marktplatz`, danach `claude plugin update content-studio@content-studio-marktplatz`. Erst der zweite Befehl holt die neue Fassung.
+4. Die Person bitten, Claude Code neu zu starten. Läuft das Studio noch, danach Schritt 6. Marken, Videos, Beiträge und Einstellungen bleiben unverändert.
 
 ## 1. Sprache
 Als Allererstes, zweisprachig und mit `AskUserQuestion`: „Deutsch oder Englisch? / German or English?“ mit „Deutsch“ und „English“. Danach `HU waehlen --sprache de` oder `en`. Zeigt `HU stand` schon eine `sprache`, nicht noch einmal fragen.
