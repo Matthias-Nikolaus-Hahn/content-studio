@@ -1,26 +1,35 @@
 # Content Studio
 
+[Deutsche Fassung](LIESMICH.md)
+
 Edit videos and design social media posts with Claude Code, in your own brand. During setup you choose videos, posts or both.
 
 You need Claude Code with your own subscription and a Mac. Windows is prepared but not tested yet. For videos, about 20 GB should be free.
 
 ## Install
 
-Enter these in Claude Code one after the other:
+Tell Claude Code, in the app or in the terminal:
 
 ```
-/plugin marketplace add Matthias-Nikolaus-Hahn/content-studio
+Install Content Studio from https://github.com/Matthias-Nikolaus-Hahn/content-studio
 ```
 
+Claude asks for permission before installing. Then start a new session and enter `/content-studio:einrichten`. Claude asks for your language and what you want to make, checks what is missing and asks before installing anything else.
+
+You do not need a GitHub account. If your Mac says that Git or the “command line developer tools” are missing, agree to install them and then send the sentence again.
+
+If you received a ZIP file instead, unpack it and put the folder `content-studio` into your home folder (on a Mac, the folder with your name). Leave it there and write: “Install Content Studio from the folder content-studio in my home folder.”
+
+### The commands behind it
+
+Claude runs these commands. You do not have to install the `claude` program separately, the app includes it. With a ZIP file, use the path to the folder instead of `Matthias-Nikolaus-Hahn/content-studio`.
+
+```bash
+"${CLAUDE_CODE_EXECPATH:-claude}" plugin marketplace add Matthias-Nikolaus-Hahn/content-studio
+"${CLAUDE_CODE_EXECPATH:-claude}" plugin install content-studio@content-studio-marktplatz
 ```
-/plugin install content-studio@content-studio-marktplatz
-```
 
-You do not need a GitHub account. If your Mac says that Git or the “command line developer tools” are missing, agree to install them and then enter the first command again.
-
-If you received a ZIP file instead, unpack it and put the folder `content-studio` into your home folder (on a Mac, the folder with your name). Leave it there and use `/plugin marketplace add ~/content-studio` as the first command.
-
-Restart Claude Code and enter `/content-studio:einrichten`. Claude asks for your language and what you want to make, checks what is missing and asks before installing anything.
+In the terminal you can also enter `/plugin marketplace add Matthias-Nikolaus-Hahn/content-studio` and then `/plugin install content-studio@content-studio-marktplatz` in Claude Code yourself.
 
 ## Your brand
 
@@ -50,7 +59,7 @@ Brands in `~/Marken`, videos in `~/Videoprojekte`, posts in `~/Beitraege`, setti
 
 ## Update
 
-Tell Claude: “Update Content Studio.” Then restart Claude Code. If you use a ZIP file, download the new one first.
+Tell Claude: “Update Content Studio.” Then start a new session. If you use a ZIP file, download the new one first.
 
 Transcription runs on your computer. The transcript, single still images and the texts of your posts go to Claude while you work.
 

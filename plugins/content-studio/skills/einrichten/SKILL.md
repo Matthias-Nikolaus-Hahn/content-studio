@@ -11,10 +11,11 @@ Sprich die Person mit Du an, in einfachen Worten. Melde Ergebnisse, keine Zwisch
 
 ## Aktualisieren
 Nur wenn die Person danach fragt, dann statt der Einrichtung:
-1. `claude plugin marketplace list --json` zeigt bei `content-studio-marktplatz`, ob die Quelle ein Ordner oder GitHub ist.
+`PLUGIN` steht für `"${CLAUDE_CODE_EXECPATH:-claude}" plugin`. So geht es auch in der App, wenn `claude` nicht extra installiert ist.
+1. `PLUGIN marketplace list --json` zeigt bei `content-studio-marktplatz`, ob die Quelle ein Ordner oder GitHub ist.
 2. Bei einem Ordner in `~/Downloads` nach der neuesten `content-studio-*.zip` oder einem schon entpackten Ordner `content-studio` suchen (auch `content-studio 2`). Die Nummer steht in `plugins/content-studio/.claude-plugin/plugin.json`. Ist sie nicht höher als die bisherige, das sagen und aufhören. Sonst die ZIP-Datei in einen leeren Zwischenordner entpacken, den bisherigen Ordner in `content-studio-alt` umbenennen und den neuen an dieselbe Stelle legen. Gibt es `content-studio-alt` schon, vorher fragen, ob er weg kann.
-3. `claude plugin marketplace update content-studio-marktplatz`, danach `claude plugin update content-studio@content-studio-marktplatz`. Erst der zweite Befehl holt die neue Fassung.
-4. Die Person bitten, Claude Code neu zu starten. Läuft das Studio noch, danach Schritt 6. Marken, Videos, Beiträge und Einstellungen bleiben unverändert.
+3. `PLUGIN marketplace update content-studio-marktplatz`, danach `PLUGIN update content-studio@content-studio-marktplatz`. Erst der zweite Befehl holt die neue Fassung.
+4. Die Person bitten, eine neue Sitzung zu starten. Läuft das Studio noch, danach Schritt 6. Marken, Videos, Beiträge und Einstellungen bleiben unverändert.
 
 ## 1. Sprache
 Als Allererstes, zweisprachig und mit `AskUserQuestion`: „Deutsch oder Englisch? / German or English?“ mit „Deutsch“ und „English“. Danach `HU waehlen --sprache de` oder `en`. Zeigt `HU stand` schon eine `sprache`, nicht noch einmal fragen.
